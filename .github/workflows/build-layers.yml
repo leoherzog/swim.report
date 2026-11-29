@@ -228,7 +228,27 @@ jobs:
           DATE=""
           for back in 0 1 2; do
             d=$(date -u -d "-$back day" +%y%m%d)
-            if curl -fsIL -o /dev/null "$BASE/us/us-$d.osm.pbf.md5"; then DATE="$d"; break; fi
+            probe="$BASE/us/us-$d.osm.pbf.md5"
+            # Only a 404 means the snapshot is unpublished. Any other failure is
+            # retried and then fails the step, because reading a throttled or
+            # failed probe as absent skips a snapshot that exists.
+            code=""
+            for wait in 0 15 30 60 120 240; do
+              sleep "$wait"
+              rm -f "$WORK/probe.headers"
+              code=$(curl -sSIL --max-time 60 -o "$WORK/probe.headers" -w '%{http_code}' "$probe" || true)
+              echo "geofabrik probe $d: HTTP ${code:-none}"
+              case "$code" in 200|404) break ;; esac
+              cat "$WORK/probe.headers" 2>/dev/null || true
+            done
+            case "$code" in
+              200) DATE="$d"; break ;;
+              404) ;;
+              *)
+                echo "::error::Geofabrik answered HTTP ${code:-none} for $probe on every attempt, so the snapshot date is unresolved"
+                exit 1
+                ;;
+            esac
           done
           if [ -z "$DATE" ]; then
             echo "::error::no dated Geofabrik snapshot found for the last 3 days — refusing to fall back to a mutable -latest URL"
