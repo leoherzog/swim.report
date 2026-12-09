@@ -27,13 +27,13 @@
     "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "^5.0.4",
-    "flatgeobuf": "^4.6.0",
-    "vitest": "^5.0.4",
-    "wrangler": "^4.150.0"
+    "@vitest/coverage-v8": "^5.1.2",
+    "flatgeobuf": "^4.7.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
   },
   "dependencies": {
-    "@web.awesome.me/webawesome-pro": "^3.14.0",
-    "suncalc": "2.1.1"
+    "@web.awesome.me/webawesome-pro": "^3.16.0",
+    "suncalc": "2.1.4"
   }
 }

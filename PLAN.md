@@ -4646,7 +4646,7 @@ Pure string-returning functions. No fetch, no Date — "now" is passed in. HTML 
       // because the map's two controls render inside it. data-center is the router's resolved
       // location (the same {lat,lon} that sorts the list, 3 dp); data-center-precise is
       // "1" for a browser fix, "0" for the IP estimate.
-      // Home-page-only, never in renderDocument's shared head: MapLibre GL JS 6.15.0 plus
+      // Home-page-only, never in renderDocument's shared head: MapLibre GL JS 6.21.0 plus
       // its CSS (pinned) and the browser-side map script (buildListMapScript(MAPLIBRE_JS)
       // from src/frontend/mapScript.js — the pinned .mjs URL is injected as
       // MAPLIBRE_MODULE_URL so render.js holds both CDN pins and they cannot drift
